@@ -680,7 +680,8 @@ function PortfolioCarousel({ items, onOpen }: { items: Project[]; onOpen: (p: Pr
     const el = trackRef.current;
     const wrap = wrapRef.current;
     if (!el || !wrap) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Su telefoni e tablet niente scorrimento automatico (appesantisce la pagina): si scorre col dito.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(hover: none)').matches;
     posRef.current = el.scrollLeft;
     const io = new IntersectionObserver((entries) => { visibleRef.current = entries[0].isIntersecting; }, { threshold: 0.02 });
     io.observe(wrap);
@@ -694,7 +695,7 @@ function PortfolioCarousel({ items, onOpen }: { items: Project[]; onOpen: (p: Pr
       }
       raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+    if (!reduce) raf = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(raf); io.disconnect(); if (resumeTimer.current) window.clearTimeout(resumeTimer.current); };
   }, []);
   const syncPos = () => { const el = trackRef.current; if (el) posRef.current = el.scrollLeft; };
@@ -800,7 +801,7 @@ function CookieBanner() {
   return (
     <div className="cookie-banner" role="dialog" aria-label="Informativa cookie">
       <p className="cookie-banner__text">
-        Questo sito utilizza solo cookie tecnici necessari al suo funzionamento e carica i caratteri da Google Fonts.
+        Questo sito utilizza solo cookie tecnici necessari al suo funzionamento.
         Non usiamo cookie di profilazione. Maggiori dettagli nella <a href="#cookie">Cookie Policy</a>.
       </p>
       <button type="button" className="button button--primary cookie-banner__ok" onClick={accept}>Ho capito</button>
@@ -840,7 +841,7 @@ function LegalPage({ page }: { page: 'privacy' | 'cookie' }) {
           <p>I dati possono essere trattati da soggetti che forniscono servizi tecnici per conto del Titolare (ad esempio il fornitore di hosting e il servizio FormSubmit &mdash; formsubmit.co &mdash; che inoltra via email allo studio i messaggi e gli allegati inviati con i moduli del sito, senza conservare gli allegati), nominati responsabili del trattamento ove previsto dall&rsquo;art. 28 GDPR. I dati non sono diffusi né ceduti a terzi per loro finalità.</p>
 
           <h2>7. Trasferimenti verso Paesi terzi</h2>
-          <p>Il sito è ospitato su GitHub Pages (GitHub, Inc., USA) utilizza i caratteri tipografici Google Fonts (Google LLC, USA) e il servizio FormSubmit per l&rsquo;inoltro dei moduli, che può comportare il trattamento dei dati al di fuori dell&rsquo;Unione europea. Gli eventuali trasferimenti di dati verso gli Stati Uniti avvengono sulla base di garanzie adeguate ai sensi degli artt. 44 e ss. GDPR (Clausole Contrattuali Standard e/o adesione al Data Privacy Framework).</p>
+          <p>Il sito è ospitato su GitHub Pages (GitHub, Inc., USA) e utilizza il servizio FormSubmit per l&rsquo;inoltro dei moduli, che può comportare il trattamento dei dati al di fuori dell&rsquo;Unione europea. Gli eventuali trasferimenti di dati verso gli Stati Uniti avvengono sulla base di garanzie adeguate ai sensi degli artt. 44 e ss. GDPR (Clausole Contrattuali Standard e/o adesione al Data Privacy Framework).</p>
 
           <h2>8. Periodo di conservazione</h2>
           <p>I dati inviati tramite il modulo sono conservati per il tempo necessario a gestire la richiesta e ad assolvere eventuali obblighi di legge; i curricula ricevuti per un periodo massimo di 24 mesi, salvo diversa richiesta dell&rsquo;interessato; i dati tecnici di navigazione per il tempo strettamente necessario alle finalità indicate.</p>
@@ -864,7 +865,7 @@ function LegalPage({ page }: { page: 'privacy' | 'cookie' }) {
           <h2>2. Cookie utilizzati da questo sito</h2>
           <p>Questo sito <strong>non utilizza cookie di profilazione</strong> né strumenti di tracciamento pubblicitario o statistico.</p>
           <p><strong>Archiviazione tecnica.</strong> Il sito memorizza localmente nel browser (localStorage) unicamente la tua scelta relativa al banner cookie, per non riproporlo a ogni visita. È un dato tecnico, non richiede consenso e non consente di identificarti.</p>
-          <p><strong>Risorse di terze parti.</strong> I caratteri tipografici sono caricati da Google Fonts (Google LLC), che riceve l&rsquo;indirizzo IP necessario a servire i font; tale servizio non installa cookie di profilazione. L&rsquo;hosting su GitHub Pages registra log tecnici necessari all&rsquo;erogazione del servizio.</p>
+          <p><strong>Risorse di terze parti.</strong> I caratteri tipografici sono ospitati direttamente sul sito: non vengono caricati da servizi esterni. L&rsquo;hosting su GitHub Pages registra log tecnici necessari all&rsquo;erogazione del servizio.</p>
 
           <h2>3. Come gestire i cookie</h2>
           <p>Puoi gestire o eliminare i cookie e i dati dei siti dalle impostazioni del tuo browser. Le istruzioni sono disponibili nelle guide di <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome</a>, <a href="https://support.mozilla.org/it/kb/Attivare%20e%20disattivare%20i%20cookie" target="_blank" rel="noopener noreferrer">Firefox</a>, <a href="https://support.apple.com/it-it/guide/safari/sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari</a> ed <a href="https://support.microsoft.com/it-it/microsoft-edge" target="_blank" rel="noopener noreferrer">Edge</a>.</p>
