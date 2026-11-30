@@ -174,14 +174,15 @@ const servicePanels = [
     number: '05',
     title: 'Verifiche di progetto',
     detail: 'Verifica ai fini della validazione',
-    description: 'Controlliamo i progetti prima che diventino cantiere: verifichiamo completezza, coerenza e conformità alla normativa degli elaborati, per consegnare alla stazione appaltante un progetto validabile e pronto per l’affidamento dei lavori.',
+    description: 'Verifichiamo i progetti di opere pubbliche ai fini della validazione, ai sensi dell’art. 42 del D.Lgs. 36/2023 e dell’art. 34 dell’Allegato I.7, nell’ambito del nostro sistema di gestione per la qualità certificato UNI EN ISO 9001:2015.',
     activities: [
-      'Verifica preventiva della progettazione ai fini della validazione',
-      'Controllo di completezza, coerenza e adeguatezza degli elaborati',
-      'Verifica di calcoli strutturali e impiantistici',
-      'Controllo di computi metrici, stime e quadri economici',
-      'Conformità alla normativa tecnica, ambientale e di sicurezza',
-      'Rapporti di verifica e supporto al RUP nella validazione',
+      'Completezza della documentazione rispetto al livello di progettazione e al documento di indirizzo',
+      'Coerenza tra relazioni, elaborati grafici, calcoli e capitolato',
+      'Affidabilità dei calcoli strutturali, geotecnici e impiantistici e rispondenza alle norme tecniche',
+      'Congruenza di computo metrico, elenco prezzi, quadro economico e cronoprogramma',
+      'Piano di sicurezza e coordinamento e stima dei relativi costi',
+      'Rispetto di prescrizioni, pareri e autorizzazioni, compresi i vincoli ambientali e paesaggistici',
+      'Leggibilità e ripercorribilità delle scelte progettuali',
     ],
     image: asset('progetti/tiburtino/tib-12.webp'),
     Icon: ClipboardCheck,
@@ -494,6 +495,57 @@ const works: Record<string, Work[]> = {
   ],
 };
 
+// Contenuti aggiuntivi della pagina "Verifiche di progetto".
+// Nota: finché è in corso la pratica di accreditamento, questa pagina NON deve
+// citare Accredia, la ISO/IEC 17020 o l'accreditamento (regolamento RG-09).
+function VerificheDettaglio() {
+  return (
+    <div className="verifiche">
+      <div className="verifiche__row">
+        <div>
+          <span className="eyebrow">Il servizio</span>
+          <h2>Un controllo<br /><em>prima della validazione.</em></h2>
+        </div>
+        <div>
+          <p>La verifica accerta che il progetto risponda alle esigenze espresse nel documento di indirizzo della progettazione e sia conforme alla normativa vigente. Si svolge sul livello di progettazione richiesto dalla stazione appaltante e può accompagnare lo sviluppo del progetto, così che le correzioni vengano introdotte quando costano meno.</p>
+          <p>Al termine consegniamo al RUP il rapporto conclusivo di verifica, su cui si basa la validazione del progetto.</p>
+          <div className="verifiche__iso">
+            <strong>Sistema qualità certificato</strong>
+            <p>La verifica della progettazione delle opere ai fini della validazione rientra nel campo di applicazione del nostro certificato UNI EN ISO 9001:2015 n. QMS-0912/B, rilasciato da CERT International.</p>
+            <a className="text-link" href={pageUrl('certificazioni/')}>Vedi le certificazioni <ArrowRight size={16} /></a>
+          </div>
+        </div>
+      </div>
+
+      <div className="verifiche__row">
+        <div>
+          <span className="eyebrow">Come lavoriamo</span>
+          <h2>Quattro passaggi<br /><em>tracciati.</em></h2>
+        </div>
+        <ol className="verifiche__steps">
+          <li><strong>Accettazione dell’incarico</strong>Riesame della richiesta e verifica dell’assenza di conflitti di interesse con il progetto da controllare.</li>
+          <li><strong>Piano dei controlli</strong>Elaborati, criteri e tempi della verifica, condivisi con il RUP.</li>
+          <li><strong>Controlli e contraddittorio</strong>Rapporti intermedi con le osservazioni, confronto con i progettisti e verifica delle risposte.</li>
+          <li><strong>Rapporto conclusivo</strong>Esito della verifica a supporto della validazione da parte del RUP.</li>
+        </ol>
+      </div>
+
+      <div className="verifiche__row">
+        <div>
+          <span className="eyebrow">I nostri principi</span>
+          <h2>Indipendenza<br /><em>prima di tutto.</em></h2>
+        </div>
+        <div className="verifiche__cards">
+          <div><h3>Indipendenza</h3><p>Non verifichiamo mai progetti redatti dallo Studio, né progetti alla cui redazione abbiano partecipato i nostri tecnici o soggetti a noi collegati. Chi verifica un progetto non ha preso parte alla sua progettazione.</p></div>
+          <div><h3>Imparzialità</h3><p>Prima di ogni incarico valutiamo i possibili conflitti di interesse. Il compenso non dipende dall’esito della verifica e nessuna pressione commerciale o di altro tipo può influenzarne il risultato.</p></div>
+          <div><h3>Riservatezza</h3><p>Documenti e informazioni ricevuti per la verifica sono usati solo per questo scopo e non vengono comunicati a terzi senza il consenso della stazione appaltante, salvo obblighi di legge.</p></div>
+          <div><h3>Competenza del personale</h3><p>Le verifiche sono svolte da ingegneri, architetti e geologi con esperienza nelle categorie di opere controllate, qualificati internamente e aggiornati con continuità.</p></div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ServiceDetail({ service }: { service: ServicePanel }) {
   const { Icon } = service;
   const [openWork, setOpenWork] = useState<Work | null>(null);
@@ -522,8 +574,17 @@ function ServiceDetail({ service }: { service: ServicePanel }) {
       </div>
       <div className="service-detail__body">
         <div>
-          <span className="eyebrow">Cosa seguiamo</span>
-          <h2>Prestazioni coordinate,<br /><em>un unico incarico.</em></h2>
+          {service.slug === 'verifiche' ? (
+            <>
+              <span className="eyebrow">Cosa controlliamo</span>
+              <h2>Ogni elaborato,<br /><em>con lo stesso metodo.</em></h2>
+            </>
+          ) : (
+            <>
+              <span className="eyebrow">Cosa seguiamo</span>
+              <h2>Prestazioni coordinate,<br /><em>un unico incarico.</em></h2>
+            </>
+          )}
         </div>
         <ul>
           {service.activities.map((activity) => (
@@ -531,6 +592,7 @@ function ServiceDetail({ service }: { service: ServicePanel }) {
           ))}
         </ul>
       </div>
+      {service.slug === 'verifiche' && <VerificheDettaglio />}
       {works[service.slug] && works[service.slug].length > 0 && (
         <div className="service-detail__works">
           <div className="works-grid">
