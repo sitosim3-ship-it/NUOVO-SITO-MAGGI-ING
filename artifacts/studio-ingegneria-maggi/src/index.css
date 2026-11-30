@@ -3905,3 +3905,32 @@ section[id], [id="top"] { scroll-margin-top: 84px; }
   .verifiche__row { grid-template-columns: 1fr; gap: 26px; margin-top: 70px; }
   .verifiche__steps, .verifiche__cards { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Sito in più pagine: intestazione di pagina, elenco progetti, invito in home
+   ========================================================================== */
+.page-head { border-bottom: 1px solid var(--line); background: var(--off-white); }
+.page-head__inner { width: min(100% - 48px, 1400px); margin: 0 auto; padding: clamp(48px, 7vw, 100px) 0 clamp(40px, 5vw, 64px); }
+.page-head h1 { margin: 20px 0 18px; color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: clamp(2.8rem, 6.5vw, 6rem); font-weight: 500; letter-spacing: -0.055em; line-height: 0.98; }
+.page-head p { max-width: 760px; margin: 0; color: var(--ink-soft); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.7; }
+
+.projects-grid { padding-top: clamp(40px, 5vw, 70px) !important; }
+.projects-grid__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 34px 26px; margin-top: 34px; }
+.projects-grid__card { display: block; color: var(--ink); text-decoration: none; }
+.projects-grid__img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--blue-pale); }
+.projects-grid__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
+.projects-grid__card:hover img { transform: scale(1.04); }
+.projects-grid__cat { display: block; margin-top: 16px; color: var(--blue-deep); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.projects-grid__card h3 { margin: 8px 0 6px; font-family: 'DM Sans', sans-serif; font-size: 1.35rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+.projects-grid__card:hover h3 { color: var(--blue-deep); }
+.projects-grid__card p { margin: 0; color: var(--ink-soft); font-size: 13px; }
+
+.home-cta { background: var(--ink); color: var(--white); }
+.home-cta__inner { width: min(100% - 48px, 1400px); margin: 0 auto; padding: clamp(60px, 8vw, 110px) 0; display: flex; flex-wrap: wrap; gap: 30px 60px; align-items: center; justify-content: space-between; }
+.home-cta h2 { margin: 0 0 14px; font-family: 'DM Sans', sans-serif; font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 500; letter-spacing: -0.045em; line-height: 1.02; max-width: 820px; }
+.home-cta h2 em { color: var(--blue); font-style: normal; }
+.home-cta p { margin: 0; color: #b9d1dc; font-size: 16px; max-width: 640px; }
+.home-cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; }
+.home-cta .button--primary { color: var(--ink); background: var(--white); }
+.home-cta .text-link { color: var(--white); }
+@media (max-width: 720px) { .page-head__inner, .home-cta__inner { width: min(100% - 40px, 1400px); } }

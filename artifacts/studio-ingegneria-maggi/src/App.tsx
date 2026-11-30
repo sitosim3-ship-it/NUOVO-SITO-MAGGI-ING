@@ -25,12 +25,12 @@ export const slugify = (t: string) =>
     .replace(/[’']/g, ' ').replace(/[“”".,()]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 const navItems = [
-  { label: 'Servizi', href: pageUrl('#servizi') },
-  { label: 'Studio', href: pageUrl('#studio') },
-  { label: 'Portfolio', href: pageUrl('#progetti') },
+  { label: 'Servizi', href: pageUrl('servizi/') },
+  { label: 'Studio', href: pageUrl('studio/') },
+  { label: 'Progetti', href: pageUrl('progetti/') },
   { label: 'Certificazioni', href: pageUrl('certificazioni/') },
-  { label: 'Lavora con noi', href: pageUrl('#lavora') },
-  { label: 'Contatti', href: pageUrl('#contatti') },
+  { label: 'Lavora con noi', href: pageUrl('lavora-con-noi/') },
+  { label: 'Contatti', href: pageUrl('contatti/') },
 ];
 
 const careerBenefits = [
@@ -554,7 +554,7 @@ function ServiceDetail({ service }: { service: ServicePanel }) {
   return (
     <section className="service-detail">
       <div className="service-detail__top">
-        <a className="service-detail__back" href={pageUrl('#servizi')}>
+        <a className="service-detail__back" href={pageUrl('servizi/')}>
           <ArrowRight size={16} /> Torna ai servizi
         </a>
         <span className="service-detail__index">Servizio {service.number} / {String(servicePanels.length).padStart(2, '0')}</span>
@@ -565,7 +565,7 @@ function ServiceDetail({ service }: { service: ServicePanel }) {
           <Icon className="service-detail__icon" size={54} strokeWidth={1.15} />
           <h1>{service.title}</h1>
           <p className="service-detail__lead">{service.description}</p>
-          <a className="button button--primary" href={pageUrl('#progetto')}>Parliamo del progetto <ArrowRight size={17} /></a>
+          <a className="button button--primary" href={pageUrl('contatti/#progetto')}>Parliamo del progetto <ArrowRight size={17} /></a>
         </div>
         <div className="service-detail__image">
           <img src={service.image} alt={`Studio Ingegneria Maggi, ${service.title}`} />
@@ -1029,7 +1029,7 @@ function ApplyForm({ done, onReset }: { done: boolean; onReset: () => void }) {
   }
   return (
     <form className="apply-form" action={FORM_ENDPOINT} method="POST" encType="multipart/form-data" onSubmit={onSubmit}>
-      <FormHiddenFields subject="Candidatura dal sito — Lavora con noi" next="#candidatura-inviata" />
+      <FormHiddenFields subject="Candidatura dal sito — Lavora con noi" next="lavora-con-noi/#candidatura-inviata" />
       <div className="apply-form__row">
         <label><span>Nome *</span><input required name="nome" autoComplete="given-name" /></label>
         <label><span>Cognome *</span><input required name="cognome" autoComplete="family-name" /></label>
@@ -1065,8 +1065,12 @@ function ApplyForm({ done, onReset }: { done: boolean; onReset: () => void }) {
 // pubblicazione (scripts/prerender.mjs), così il testo compare subito e Google
 // legge ogni servizio, progetto e certificazione come pagina a sé.
 // ---------------------------------------------------------------------------
+export type SitePage = 'servizi' | 'studio' | 'progetti' | 'lavora-con-noi' | 'contatti';
+const SITE_PAGES: SitePage[] = ['servizi', 'studio', 'progetti', 'lavora-con-noi', 'contatti'];
+
 export type Route =
   | { kind: 'home' }
+  | { kind: 'page'; page: SitePage }
   | { kind: 'service'; slug: string }
   | { kind: 'project'; slug: string }
   | { kind: 'certs' }
@@ -1080,6 +1084,7 @@ export function parseRoute(pathname: string): Route {
   const [a, b] = rest.split('/');
   if (a === 'servizi' && servicePanels.some((x) => x.slug === b)) return { kind: 'service', slug: b };
   if (a === 'progetti' && portfolio.some((x) => projectSlug(x) === b)) return { kind: 'project', slug: b };
+  if (!b && (SITE_PAGES as string[]).includes(a)) return { kind: 'page', page: a as SitePage };
   if (a === 'certificazioni') return { kind: 'certs' };
   if (a === 'privacy' || a === 'cookie') return { kind: 'legal', page: a };
   return { kind: 'home' };
@@ -1088,6 +1093,7 @@ export function parseRoute(pathname: string): Route {
 export function allRoutes(): string[] {
   return [
     '',
+    ...SITE_PAGES.map((x) => `${x}/`),
     ...servicePanels.map((x) => `servizi/${x.slug}/`),
     ...portfolio.map((x) => `progetti/${projectSlug(x)}/`),
     'certificazioni/',
@@ -1109,6 +1115,14 @@ export function pageMeta(route: Route): { title: string; description: string; im
       const pr = portfolio.find((x) => projectSlug(x) === route.slug)!;
       return { title: `${pr.title} | Progetti | ${BRAND}`, description: cut(`${pr.description} ${pr.meta}.`), image: pr.image };
     }
+    case 'page':
+      return {
+        servizi: { title: `Servizi di ingegneria e architettura | ${BRAND}`, description: 'Infrastrutture, architettura, strutture, indagini e geologia, verifiche di progetto, direzione lavori e sicurezza in cantiere: i servizi dello Studio Ingegneria Maggi.' },
+        studio: { title: `Lo studio | ${BRAND}`, description: 'Studio Ingegneria Maggi: società di ingegneria dal 2004, con sedi a Fiuggi, Nola e Rieti. Metodo di lavoro, numeri e committenti.' },
+        progetti: { title: `Progetti | ${BRAND}`, description: 'Una selezione di opere dello Studio Ingegneria Maggi: infrastrutture, architettura, strutture e territorio.' },
+        'lavora-con-noi': { title: `Lavora con noi | ${BRAND}`, description: 'Candidati per lavorare con lo Studio Ingegneria Maggi: ingegneri, architetti, geologi e tecnici. Invia il tuo curriculum.' },
+        contatti: { title: `Contatti | ${BRAND}`, description: 'Contatta lo Studio Ingegneria Maggi: sedi di Fiuggi, Nola e Rieti, telefoni, email e modulo per richiedere un preventivo.' },
+      }[route.page];
     case 'certs':
       return { title: `Certificazioni ISO, SA8000, parità di genere e BIM | ${BRAND}`, description: 'Le certificazioni dello Studio Ingegneria Maggi: qualità ISO 9001, ambiente ISO 14001, salute e sicurezza ISO 45001, SA8000, parità di genere UNI/PdR 125 e sistema di gestione BIM.' };
     case 'legal':
@@ -1128,7 +1142,7 @@ function ProjectPage({ project }: { project: Project }) {
   return (
     <article className="project-page">
       <div className="service-detail__top">
-        <a className="service-detail__back" href={pageUrl('#progetti')}>
+        <a className="service-detail__back" href={pageUrl('progetti/')}>
           <ArrowRight size={16} /> Torna al portfolio
         </a>
         <span className="service-detail__index">{project.category}</span>
@@ -1162,7 +1176,7 @@ function ProjectPage({ project }: { project: Project }) {
       <div className="project-page__body">
         <p className="service-detail__lead">{project.description}</p>
         <div className="project-page__actions">
-          <a className="button button--primary" href={pageUrl('#progetto')}>Parliamo del progetto <ArrowRight size={17} /></a>
+          <a className="button button--primary" href={pageUrl('contatti/#progetto')}>Parliamo del progetto <ArrowRight size={17} /></a>
           <a className="text-link" href={pageUrl(`progetti/${projectSlug(next)}/`)}>Progetto successivo: {next.title} <ArrowRight size={16} /></a>
         </div>
       </div>
@@ -1188,6 +1202,74 @@ function SocialLinks({ className = '' }: { className?: string }) {
         </a>
       ))}
     </div>
+  );
+}
+
+const pageHeads: Record<SitePage, { eyebrow: string; title: string; lead: string }> = {
+  servizi: { eyebrow: 'Servizi', title: 'Servizi', lead: 'Dalle indagini sul territorio alla direzione dei lavori: sei ambiti di competenza per opere pubbliche e private, seguiti da un unico gruppo di lavoro.' },
+  studio: { eyebrow: 'Chi siamo', title: 'Lo studio', lead: 'Società di ingegneria dal 2004, con sede a Fiuggi e uffici a Nola e Rieti: un metodo concreto per trasformare la complessità in luoghi che durano.' },
+  progetti: { eyebrow: 'Portfolio', title: 'Progetti', lead: 'Una selezione di opere progettate, verificate e seguite in cantiere dallo Studio: infrastrutture, architettura, strutture e territorio.' },
+  'lavora-con-noi': { eyebrow: 'Carriere', title: 'Lavora con noi', lead: 'Cerchiamo ingegneri, architetti, geologi e tecnici che vogliono crescere in una squadra multidisciplinare.' },
+  contatti: { eyebrow: 'Contatti', title: 'Contatti', lead: 'Raccontaci il tuo progetto o scrivici: ti rispondiamo dalle sedi di Fiuggi, Nola e Rieti.' },
+};
+
+function PageHead({ page }: { page: SitePage }) {
+  const h = pageHeads[page];
+  return (
+    <header className="page-head">
+      <div className="page-head__inner">
+        <div className="section-tag"><span>—</span><span className="section-rule" /> {h.eyebrow}</div>
+        <h1>{h.title}</h1>
+        <p>{h.lead}</p>
+      </div>
+    </header>
+  );
+}
+
+function ProjectsGrid() {
+  const [cat, setCat] = useState('Tutti');
+  const list = cat === 'Tutti' ? portfolio : portfolio.filter((p) => p.category === cat);
+  return (
+    <section id="progetti" className="projects-grid section-pad" aria-label="Tutti i progetti">
+      <div className="portfolio__filters" role="tablist" aria-label="Filtra i progetti">
+        {portfolioCategories.map((c) => {
+          const count = c === 'Tutti' ? portfolio.length : portfolio.filter((p) => p.category === c).length;
+          if (count === 0) return null;
+          return (
+            <button type="button" key={c} className={`portfolio__filter ${cat === c ? 'is-active' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>
+              {c}<span className="portfolio__filter-count">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="projects-grid__list">
+        {list.map((pr) => (
+          <a className="projects-grid__card" key={pr.title} href={pageUrl(`progetti/${projectSlug(pr)}/`)}>
+            <div className="projects-grid__img"><img src={pr.image} alt="" loading="lazy" /></div>
+            <span className="projects-grid__cat">{pr.category}</span>
+            <h3>{pr.title}</h3>
+            <p>{pr.meta}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HomeCta() {
+  return (
+    <section className="home-cta" aria-label="Contatti">
+      <div className="home-cta__inner">
+        <div>
+          <h2>Hai un progetto da sviluppare <em>o da verificare?</em></h2>
+          <p>Raccontaci l’intervento, i tempi e il livello di progettazione: ti rispondiamo con una proposta.</p>
+        </div>
+        <div className="home-cta__actions">
+          <a className="button button--primary" href={pageUrl('contatti/')}>Contattaci <ArrowRight size={17} /></a>
+          <a className="text-link" href={pageUrl('lavora-con-noi/')}>Lavora con noi <ArrowRight size={16} /></a>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -1224,7 +1306,7 @@ function App({ path }: { path: string }) {
   }, []);
 
   useEffect(() => {
-    if (route.kind !== 'home') return;
+    if (route.kind !== 'home' && route.kind !== 'page') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const els = Array.from(document.querySelectorAll('.section-pad, .impact'));
     els.forEach((el) => el.classList.add('reveal'));
@@ -1255,6 +1337,14 @@ function App({ path }: { path: string }) {
       : h === '#certificazioni' ? 'certificazioni/'
       : h === '#privacy' ? 'privacy/'
       : h === '#cookie' ? 'cookie/'
+      : h === '#studio' ? 'studio/'
+      : h === '#metodo' ? 'studio/#metodo'
+      : h === '#lavora' || h === '#careers-cta' ? 'lavora-con-noi/'
+      : h === '#candidatura-inviata' ? 'lavora-con-noi/#candidatura-inviata'
+      : h === '#contatti' ? 'contatti/'
+      : h === '#progetto' ? 'contatti/#progetto'
+      : h === '#richiesta-inviata' ? 'contatti/#richiesta-inviata'
+      : h === '#sedi' ? 'contatti/#sedi'
       : null;
     if (legacy !== null && route.kind === 'home') { window.location.replace(pageUrl(legacy)); return; }
     // Ritorno da FormSubmit dopo l'invio di un modulo
@@ -1267,6 +1357,55 @@ function App({ path }: { path: string }) {
       }));
     }
   }, []);
+
+  const pageKey: SitePage | 'home' = route.kind === 'page' ? route.page : 'home';
+  const on = (...keys: Array<SitePage | 'home'>) => keys.includes(pageKey);
+  const sediSection = (
+            <section id="sedi" className="locations section-pad">
+              <ItalyMap />
+              <div className="locations__heading">
+                <div className="section-tag"><span>03</span><span className="section-rule" /> Dove lavoriamo</div>
+                <SectionHeading eyebrow="Una presenza più vicina">
+                  Tre punti di vista,<br /><em>un’unica squadra.</em>
+                </SectionHeading>
+              </div>
+              <div className="locations__intro">
+                <p>
+                  Alla sede di Fiuggi si sono affiancate le sedi operative di Nola e Rieti, nate con l’intenzione di espandere le nostre attività e riuscire a seguire meglio i lavori nei diversi territori.
+                </p>
+                <a className="text-link" href={pageUrl('contatti/#progetto')}>Parliamo di un progetto <ArrowRight size={16} /></a>
+              </div>
+              <div className="locations__list">
+                <article className="location-card">
+                  <span>01 / Sede principale</span>
+                  <h3>Fiuggi</h3>
+                  <p>Il punto di partenza dello studio, dove si incontrano esperienza, progettazione e coordinamento.</p>
+                  <div className="location-card__info">
+                    <a className="location-card__addr location-card__maps" href={mapsUrl('Studio Ingegneria Maggi, Via Casavetere 25 bis/a, 03014 Fiuggi (FR)')} target="_blank" rel="noopener noreferrer" title="Apri in Google Maps">Via Casavetere, 25 bis/a<br />03014 Fiuggi (FR) <span aria-hidden="true">↗</span></a>
+                    <a href="tel:+390775504019">+39 0775 504019</a>
+                    <a href="mailto:info@studioingegneriamaggi.it">info@studioingegneriamaggi.it</a>
+                  </div>
+                </article>
+                <article className="location-card">
+                  <span>02 / Sede operativa</span>
+                  <h3>Nola</h3>
+                  <p>Una presenza pensata per ampliare il raggio d’azione e seguire con maggiore continuità i lavori nel territorio campano.</p>
+                  <div className="location-card__info">
+                    <a className="location-card__addr location-card__maps" href={mapsUrl('Studio Ingegneria Maggi, Via San Massimo 216, 80035 Nola (NA)')} target="_blank" rel="noopener noreferrer" title="Apri in Google Maps">Via San Massimo, 216<br />80035 Nola (NA) <span aria-hidden="true">↗</span></a>
+                    <a href="tel:+3908117557574">+39 081 17557574</a>
+                  </div>
+                </article>
+                <article className="location-card">
+                  <span>03 / Sede operativa</span>
+                  <h3>Rieti</h3>
+                  <p>Un presidio sul territorio per essere più vicini a committenti, cantieri e nuove opportunità nel reatino.</p>
+                  <div className="location-card__info">
+                    <a className="location-card__addr location-card__maps" href={mapsUrl('Studio Ingegneria Maggi, Via Pennina 11/a, 02100 Rieti (RI)')} target="_blank" rel="noopener noreferrer" title="Apri in Google Maps">Via Pennina, 11/a<br />02100 Rieti (RI) <span aria-hidden="true">↗</span></a>
+                    <a href="tel:+390746246759">+39 0746 246759</a>
+                  </div>
+                </article>
+              </div>
+            </section>);
 
   const clearFormHash = () => {
     if (window.location.hash.endsWith('-inviata')) history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -1286,7 +1425,7 @@ function App({ path }: { path: string }) {
               </a>
             ))}
           </nav>
-          <a className="header-cta" href={pageUrl('#progetto')}>
+          <a className="header-cta" href={pageUrl('contatti/#progetto')}>
             Parliamo del progetto <ArrowRight size={16} />
           </a>
           <button
@@ -1323,7 +1462,8 @@ function App({ path }: { path: string }) {
           <ServiceDetail service={servicePanels.find((service) => service.slug === activeServiceSlug) ?? servicePanels[0]} />
         ) : (
           <>
-            <h1 className="visually-hidden">Studio Ingegneria Maggi: ingegneria, architettura e territorio a Fiuggi, Nola e Rieti</h1>
+            {on('home') ? <h1 className="visually-hidden">Studio Ingegneria Maggi: ingegneria, architettura e territorio a Fiuggi, Nola e Rieti</h1> : <PageHead page={pageKey as SitePage} />}
+            {on('home', 'servizi') && (
             <section id="servizi" className="services-hero" aria-label="Servizi dello Studio Ingegneria Maggi">
               {servicePanels.map(({ slug, number, title, detail, image, Icon }) => (
                 <a className="service-panel" href={pageUrl(`servizi/${slug}/`)} key={number}>
@@ -1339,7 +1479,9 @@ function App({ path }: { path: string }) {
                 </a>
               ))}
             </section>
+            )}
 
+            {on('home', 'studio') && (
             <section className="clients" aria-label="Principali clienti dello studio">
               <p className="clients__label">Hanno scelto lo Studio</p>
               <div className="clients__track">
@@ -1357,7 +1499,9 @@ function App({ path }: { path: string }) {
                 </div>
               </div>
             </section>
+            )}
 
+            {on('home', 'studio') && (
             <section id="studio" className="studio section-pad">
           <div className="studio__label"><span>01</span><span className="section-rule" /> Lo studio</div>
           <div className="studio__content">
@@ -1375,7 +1519,9 @@ function App({ path }: { path: string }) {
           </div>
           <img className="studio__mark" src={architectureMark} alt="" aria-hidden="true" />
             </section>
+            )}
 
+            {on('home', 'studio') && (
             <section className="impact" aria-label="Numeri dello studio">
               <div className="impact__inner">
                 <div className="impact__item"><CountUp value={2004} /><span>Anno di fondazione</span></div>
@@ -1384,7 +1530,9 @@ function App({ path }: { path: string }) {
                 <div className="impact__item"><CountUp value={servicePanels.length} /><span>Ambiti di intervento</span></div>
               </div>
             </section>
+            )}
 
+            {on('studio', 'servizi') && (
             <section id="metodo" className="metodo section-pad">
               <div className="metodo__heading">
                 <div className="section-tag"><span>02</span><span className="section-rule" /> Come lavoriamo</div>
@@ -1403,53 +1551,11 @@ function App({ path }: { path: string }) {
                 ))}
               </div>
             </section>
+            )}
 
-            <section id="sedi" className="locations section-pad">
-              <ItalyMap />
-              <div className="locations__heading">
-                <div className="section-tag"><span>03</span><span className="section-rule" /> Dove lavoriamo</div>
-                <SectionHeading eyebrow="Una presenza più vicina">
-                  Tre punti di vista,<br /><em>un’unica squadra.</em>
-                </SectionHeading>
-              </div>
-              <div className="locations__intro">
-                <p>
-                  Alla sede di Fiuggi si sono affiancate le sedi operative di Nola e Rieti, nate con l’intenzione di espandere le nostre attività e riuscire a seguire meglio i lavori nei diversi territori.
-                </p>
-                <a className="text-link" href="#progetto">Parliamo di un progetto <ArrowRight size={16} /></a>
-              </div>
-              <div className="locations__list">
-                <article className="location-card">
-                  <span>01 / Sede principale</span>
-                  <h3>Fiuggi</h3>
-                  <p>Il punto di partenza dello studio, dove si incontrano esperienza, progettazione e coordinamento.</p>
-                  <div className="location-card__info">
-                    <a className="location-card__addr location-card__maps" href={mapsUrl('Studio Ingegneria Maggi, Via Casavetere 25 bis/a, 03014 Fiuggi (FR)')} target="_blank" rel="noopener noreferrer" title="Apri in Google Maps">Via Casavetere, 25 bis/a<br />03014 Fiuggi (FR) <span aria-hidden="true">↗</span></a>
-                    <a href="tel:+390775504019">+39 0775 504019</a>
-                    <a href="mailto:info@studioingegneriamaggi.it">info@studioingegneriamaggi.it</a>
-                  </div>
-                </article>
-                <article className="location-card">
-                  <span>02 / Sede operativa</span>
-                  <h3>Nola</h3>
-                  <p>Una presenza pensata per ampliare il raggio d’azione e seguire con maggiore continuità i lavori nel territorio campano.</p>
-                  <div className="location-card__info">
-                    <a className="location-card__addr location-card__maps" href={mapsUrl('Studio Ingegneria Maggi, Via San Massimo 216, 80035 Nola (NA)')} target="_blank" rel="noopener noreferrer" title="Apri in Google Maps">Via San Massimo, 216<br />80035 Nola (NA) <span aria-hidden="true">↗</span></a>
-                    <a href="tel:+3908117557574">+39 081 17557574</a>
-                  </div>
-                </article>
-                <article className="location-card">
-                  <span>03 / Sede operativa</span>
-                  <h3>Rieti</h3>
-                  <p>Un presidio sul territorio per essere più vicini a committenti, cantieri e nuove opportunità nel reatino.</p>
-                  <div className="location-card__info">
-                    <a className="location-card__addr location-card__maps" href={mapsUrl('Studio Ingegneria Maggi, Via Pennina 11/a, 02100 Rieti (RI)')} target="_blank" rel="noopener noreferrer" title="Apri in Google Maps">Via Pennina, 11/a<br />02100 Rieti (RI) <span aria-hidden="true">↗</span></a>
-                    <a href="tel:+390746246759">+39 0746 246759</a>
-                  </div>
-                </article>
-              </div>
-            </section>
+            {on('studio') && sediSection}
 
+            {on('home') && (
             <section id="progetti" className="projects section-pad">
               <div className="projects__heading">
                 <div className="projects__lead">
@@ -1460,6 +1566,7 @@ function App({ path }: { path: string }) {
                 </div>
                 <div className="projects__heading-copy">
                   <p>Una selezione di opere, studi e visioni che raccontano il lavoro dello studio attraverso infrastrutture, architettura, strutture e territorio. Scorri le opere o filtra per ambito; apri un progetto per la scheda completa.</p>
+                  {on('home') && <a className="text-link" href={pageUrl('progetti/')}>Tutti i progetti <ArrowRight size={16} /></a>}
                 </div>
               </div>
 
@@ -1551,7 +1658,10 @@ function App({ path }: { path: string }) {
                 </div>
               )}
             </section>
+            )}
 
+            {on('progetti') && <ProjectsGrid />}
+            {on('lavora-con-noi') && (
             <section id="lavora" className="careers section-pad">
               <div className="careers__heading">
                 <div className="section-tag"><span>05</span><span className="section-rule" /> Lavora con noi</div>
@@ -1594,7 +1704,9 @@ function App({ path }: { path: string }) {
                 </div>
               </div>
             </section>
+            )}
 
+            {on('contatti') && (
             <section id="progetto" className="contact section-pad">
           <div className="contact__intro">
             <div className="section-tag"><span>06</span><span className="section-rule" /> Parliamo del progetto</div>
@@ -1617,7 +1729,7 @@ function App({ path }: { path: string }) {
               </div>
             ) : (
               <>
-                <FormHiddenFields subject="Richiesta dal sito — Parliamo del progetto" next="#richiesta-inviata" />
+                <FormHiddenFields subject="Richiesta dal sito — Parliamo del progetto" next="contatti/#richiesta-inviata" />
                 <p className="form-label">Scrivici una nota</p>
                 <label><span>Nome e cognome</span><input required name="nome" placeholder="Come possiamo chiamarti?" autoComplete="name" /></label>
                 <label><span>Email</span><input required type="email" name="email" placeholder="La tua email" autoComplete="email" /></label>
@@ -1629,7 +1741,9 @@ function App({ path }: { path: string }) {
             )}
           </form>
             </section>
+            )}
 
+            {on('contatti') && (
             <section id="contatti" className="contacts section-pad">
               <div className="contact__intro">
                 <div className="section-tag"><span>07</span><span className="section-rule" /> Contatti</div>
@@ -1667,6 +1781,9 @@ function App({ path }: { path: string }) {
                 </div>
               )}
             </section>
+            )}
+            {on('contatti') && sediSection}
+            {on('home') && <HomeCta />}
           </>
         )}
       </main>
