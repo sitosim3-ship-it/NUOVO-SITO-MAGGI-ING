@@ -36,14 +36,22 @@ import roofStructure from '@assets/IMG-20140307-WA0006_1788180849882.webp';
 // cosi' funzionano anche quando il sito e' pubblicato in una sottocartella
 // (es. GitHub Pages: https://utente.github.io/<repo>/).
 const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\/+/, '')}`;
+const BASE = import.meta.env.BASE_URL;
+// Indirizzi delle pagine (ogni pagina è un file HTML vero, già pronto)
+const pageUrl = (p = '') => `${BASE}${p}`;
+export const SITE_URL = 'https://www.studioingegneriamaggi.it';
+
+export const slugify = (t: string) =>
+  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[’']/g, ' ').replace(/[“”".,()]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
 const navItems = [
-  { label: 'Servizi', href: '#servizi' },
-  { label: 'Studio', href: '#studio' },
-  { label: 'Portfolio', href: '#progetti' },
-  { label: 'Certificazioni', href: '#certificazioni' },
-  { label: 'Lavora con noi', href: '#lavora' },
-  { label: 'Contatti', href: '#contatti' },
+  { label: 'Servizi', href: pageUrl('#servizi') },
+  { label: 'Studio', href: pageUrl('#studio') },
+  { label: 'Portfolio', href: pageUrl('#progetti') },
+  { label: 'Certificazioni', href: pageUrl('certificazioni/') },
+  { label: 'Lavora con noi', href: pageUrl('#lavora') },
+  { label: 'Contatti', href: pageUrl('#contatti') },
 ];
 
 const careerBenefits = [
@@ -434,7 +442,7 @@ const certifications = [
 
 function Logo({ light = false }: { light?: boolean }) {
   return (
-    <a className={`brand ${light ? 'brand--light' : ''}`} href="#top" aria-label="Studio Ingegneria Maggi, torna all’inizio">
+    <a className={`brand ${light ? 'brand--light' : ''}`} href={pageUrl()} aria-label="Studio Ingegneria Maggi, torna all’inizio">
       <img className="brand__emblem" src={brandEmblem} alt="Studio Ingegneria Maggi" />
       <span>Studio Ingegneria<br />Maggi S.r.l.</span>
     </a>
@@ -514,7 +522,7 @@ function ServiceDetail({ service }: { service: ServicePanel }) {
   return (
     <section className="service-detail">
       <div className="service-detail__top">
-        <a className="service-detail__back" href="#servizi">
+        <a className="service-detail__back" href={pageUrl('#servizi')}>
           <ArrowRight size={16} /> Torna ai servizi
         </a>
         <span className="service-detail__index">Servizio {service.number} / {String(servicePanels.length).padStart(2, '0')}</span>
@@ -525,7 +533,7 @@ function ServiceDetail({ service }: { service: ServicePanel }) {
           <Icon className="service-detail__icon" size={54} strokeWidth={1.15} />
           <h1>{service.title}</h1>
           <p className="service-detail__lead">{service.description}</p>
-          <a className="button button--primary" href="#progetto">Parliamo del progetto <ArrowRight size={17} /></a>
+          <a className="button button--primary" href={pageUrl('#progetto')}>Parliamo del progetto <ArrowRight size={17} /></a>
         </div>
         <div className="service-detail__image">
           <img src={service.image} alt={`Studio Ingegneria Maggi, ${service.title}`} />
@@ -758,7 +766,7 @@ const metodoSteps = [
 ];
 
 function CountUp({ value, suffix = '', duration = 1500 }: { value: number; suffix?: string; duration?: number }) {
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(typeof window === 'undefined' ? value : 0);
   const ref = useRef<HTMLElement>(null);
   const done = useRef(false);
   useEffect(() => {
@@ -802,7 +810,7 @@ function CookieBanner() {
     <div className="cookie-banner" role="dialog" aria-label="Informativa cookie">
       <p className="cookie-banner__text">
         Questo sito utilizza solo cookie tecnici necessari al suo funzionamento.
-        Non usiamo cookie di profilazione. Maggiori dettagli nella <a href="#cookie">Cookie Policy</a>.
+        Non usiamo cookie di profilazione. Maggiori dettagli nella <a href={pageUrl('cookie/')}>Cookie Policy</a>.
       </p>
       <button type="button" className="button button--primary cookie-banner__ok" onClick={accept}>Ho capito</button>
     </div>
@@ -813,7 +821,7 @@ function LegalPage({ page }: { page: 'privacy' | 'cookie' }) {
   const updated = 'Novembre 2026';
   return (
     <article className="legal section-pad">
-      <a className="legal__back" href="#top"><ArrowLeft size={16} /> Torna al sito</a>
+      <a className="legal__back" href={pageUrl()}><ArrowLeft size={16} /> Torna al sito</a>
       {page === 'privacy' ? (
         <div className="legal__body">
           <span className="legal__eyebrow">Note legali</span>
@@ -873,7 +881,7 @@ function LegalPage({ page }: { page: 'privacy' | 'cookie' }) {
           <h2>4. Aggiornamenti</h2>
           <p>Qualora in futuro il sito introduca strumenti statistici o di terze parti che utilizzano cookie (ad esempio statistiche di traffico o mappe incorporate), questa policy sarà aggiornata e verrà richiesto il consenso preventivo dove necessario.</p>
           <p className="legal__updated">Ultimo aggiornamento: {updated}</p>
-          <p>Per informazioni sul trattamento dei dati personali consulta l&rsquo;<a href="#privacy">Informativa sulla privacy</a>.</p>
+          <p>Per informazioni sul trattamento dei dati personali consulta l&rsquo;<a href={pageUrl('privacy/')}>Informativa sulla privacy</a>.</p>
         </div>
       )}
     </article>
@@ -883,7 +891,7 @@ function LegalPage({ page }: { page: 'privacy' | 'cookie' }) {
 function CertificationsPage() {
   return (
     <article className="certifications cert-page section-pad">
-      <a className="legal__back" href="#top"><ArrowLeft size={16} /> Torna al sito</a>
+      <a className="legal__back" href={pageUrl()}><ArrowLeft size={16} /> Torna al sito</a>
       <div className="certifications__heading">
         <SectionHeading eyebrow="Qualità verificata" as="h1">
           Standard riconosciuti,<br /><em>impegni concreti.</em>
@@ -927,7 +935,7 @@ function CertificationsPage() {
 const STUDIO_EMAIL = 'info@studioingegneriamaggi.it';
 const FORM_ENDPOINT = `https://formsubmit.co/${STUDIO_EMAIL}`;
 const MAX_CV_BYTES = 10 * 1024 * 1024;
-const returnUrl = (hash: string) => `${window.location.origin}${import.meta.env.BASE_URL}${hash}`;
+const returnUrl = (hash: string) => `${typeof window !== 'undefined' ? window.location.origin : SITE_URL}${BASE}${hash}`;
 
 function FormHiddenFields({ subject, next }: { subject: string; next: string }) {
   return (
@@ -946,7 +954,7 @@ function PrivacyCheck({ after = '' }: { after?: string }) {
   return (
     <label className="form-check">
       <input type="checkbox" name="privacy" value="Presa visione dell'informativa" required />
-      <span>Ho letto l’<a href={`${import.meta.env.BASE_URL}#privacy`} target="_blank" rel="noopener noreferrer">informativa sulla privacy</a>{after}.</span>
+      <span>Ho letto l’<a href={pageUrl('privacy/')} target="_blank" rel="noopener noreferrer">informativa sulla privacy</a>{after}.</span>
     </label>
   );
 }
@@ -1007,19 +1015,131 @@ function ApplyForm({ done, onReset }: { done: boolean; onReset: () => void }) {
   );
 }
 
-function App() {
+// ---------------------------------------------------------------------------
+// Pagine del sito: ogni indirizzo è una pagina HTML vera, preparata in fase di
+// pubblicazione (scripts/prerender.mjs), così il testo compare subito e Google
+// legge ogni servizio, progetto e certificazione come pagina a sé.
+// ---------------------------------------------------------------------------
+export type Route =
+  | { kind: 'home' }
+  | { kind: 'service'; slug: string }
+  | { kind: 'project'; slug: string }
+  | { kind: 'certs' }
+  | { kind: 'legal'; page: 'privacy' | 'cookie' };
+
+const projectSlug = (p: Project) => slugify(p.title);
+
+export function parseRoute(pathname: string): Route {
+  let rest = pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname.replace(/^\/+/, '');
+  rest = rest.replace(/index\.html$/, '').replace(/\/+$/, '');
+  const [a, b] = rest.split('/');
+  if (a === 'servizi' && servicePanels.some((x) => x.slug === b)) return { kind: 'service', slug: b };
+  if (a === 'progetti' && portfolio.some((x) => projectSlug(x) === b)) return { kind: 'project', slug: b };
+  if (a === 'certificazioni') return { kind: 'certs' };
+  if (a === 'privacy' || a === 'cookie') return { kind: 'legal', page: a };
+  return { kind: 'home' };
+}
+
+export function allRoutes(): string[] {
+  return [
+    '',
+    ...servicePanels.map((x) => `servizi/${x.slug}/`),
+    ...portfolio.map((x) => `progetti/${projectSlug(x)}/`),
+    'certificazioni/',
+    'privacy/',
+    'cookie/',
+  ];
+}
+
+const cut = (t: string, n = 158) => (t.length <= n ? t : `${t.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
+const BRAND = 'Studio Ingegneria Maggi';
+
+export function pageMeta(route: Route): { title: string; description: string; image?: string } {
+  switch (route.kind) {
+    case 'service': {
+      const sv = servicePanels.find((x) => x.slug === route.slug)!;
+      return { title: `${sv.title} — ${sv.detail} | ${BRAND}`, description: cut(sv.description), image: sv.image };
+    }
+    case 'project': {
+      const pr = portfolio.find((x) => projectSlug(x) === route.slug)!;
+      return { title: `${pr.title} | Progetti | ${BRAND}`, description: cut(`${pr.description} ${pr.meta}.`), image: pr.image };
+    }
+    case 'certs':
+      return { title: `Certificazioni ISO, SA8000, parità di genere e BIM | ${BRAND}`, description: 'Le certificazioni dello Studio Ingegneria Maggi: qualità ISO 9001, ambiente ISO 14001, salute e sicurezza ISO 45001, SA8000, parità di genere UNI/PdR 125 e sistema di gestione BIM.' };
+    case 'legal':
+      return route.page === 'privacy'
+        ? { title: `Informativa sulla privacy | ${BRAND}`, description: 'Informativa sul trattamento dei dati personali di chi visita il sito e utilizza i moduli di contatto e candidatura dello Studio Ingegneria Maggi.' }
+        : { title: `Cookie Policy | ${BRAND}`, description: 'Cookie e archiviazione tecnica utilizzati dal sito dello Studio Ingegneria Maggi.' };
+    default:
+      return { title: '', description: '' };
+  }
+}
+
+function ProjectPage({ project }: { project: Project }) {
+  const images = project.images && project.images.length ? project.images : [project.image];
+  const [current, setCurrent] = useState(0);
+  const idx = portfolio.indexOf(project);
+  const next = portfolio[(idx + 1) % portfolio.length];
+  return (
+    <article className="project-page">
+      <div className="service-detail__top">
+        <a className="service-detail__back" href={pageUrl('#progetti')}>
+          <ArrowRight size={16} /> Torna al portfolio
+        </a>
+        <span className="service-detail__index">{project.category}</span>
+      </div>
+      <header className="project-page__head">
+        <div className="section-tag"><span>{String(idx + 1).padStart(2, '0')}</span><span className="section-rule" /> Progetti</div>
+        <h1>{project.title}</h1>
+        <p className="project-page__meta">{project.meta}</p>
+      </header>
+      <div className="project-page__gallery">
+        <figure className="project-page__main">
+          <img src={images[current]} alt={`${project.title} — foto ${current + 1} di ${images.length}`} />
+          {images.length > 1 && (
+            <>
+              <button className="work-lightbox__nav work-lightbox__nav--prev" type="button" aria-label="Foto precedente" onClick={() => setCurrent((i) => (i - 1 + images.length) % images.length)}><ArrowLeft size={24} /></button>
+              <button className="work-lightbox__nav work-lightbox__nav--next" type="button" aria-label="Foto successiva" onClick={() => setCurrent((i) => (i + 1) % images.length)}><ArrowRight size={24} /></button>
+              <span className="work-lightbox__counter">{current + 1} / {images.length}</span>
+            </>
+          )}
+        </figure>
+        {images.length > 1 && (
+          <div className="project-page__thumbs">
+            {images.map((src, i) => (
+              <button key={src} type="button" className={i === current ? 'is-active' : ''} onClick={() => setCurrent(i)} aria-label={`Mostra foto ${i + 1}`}>
+                <img src={src} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="project-page__body">
+        <p className="service-detail__lead">{project.description}</p>
+        <div className="project-page__actions">
+          <a className="button button--primary" href={pageUrl('#progetto')}>Parliamo del progetto <ArrowRight size={17} /></a>
+          <a className="text-link" href={pageUrl(`progetti/${projectSlug(next)}/`)}>Progetto successivo: {next.title} <ArrowRight size={16} /></a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function App({ path }: { path: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [applied, setApplied] = useState(false);
   const [sending, setSending] = useState(false);
-  const [activeServiceSlug, setActiveServiceSlug] = useState<string | null>(null);
+  const route = parseRoute(path);
+  const activeServiceSlug = route.kind === 'service' ? route.slug : null;
+  const activeProject = route.kind === 'project' ? portfolio.find((x) => projectSlug(x) === route.slug) ?? null : null;
   const [activeCategory, setActiveCategory] = useState<string | null>('Tutti');
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [pIndex, setPIndex] = useState(0);
   useEffect(() => { setPIndex(0); }, [openProject]);
   const [scrolled, setScrolled] = useState(false);
-  const [legalPage, setLegalPage] = useState<'privacy' | 'cookie' | null>(null);
-  const [showCerts, setShowCerts] = useState(false);
+  const legalPage = route.kind === 'legal' ? route.page : null;
+  const showCerts = route.kind === 'certs';
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -1038,7 +1158,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (activeServiceSlug || legalPage || showCerts) return;
+    if (route.kind !== 'home') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const els = Array.from(document.querySelectorAll('.section-pad, .impact'));
     els.forEach((el) => el.classList.add('reveal'));
@@ -1059,40 +1179,27 @@ function App() {
       io2.observe(steps);
     }
     return () => { io.disconnect(); io2?.disconnect(); };
-  }, [activeServiceSlug, legalPage, showCerts]);
+  }, [route.kind]);
 
   useEffect(() => {
-    const syncFromHash = () => {
-      const h = window.location.hash;
-      const prefix = '#servizio-';
-      setActiveServiceSlug(h.startsWith(prefix) ? h.slice(prefix.length) : null);
-      const lp = h === '#privacy' ? 'privacy' : h === '#cookie' ? 'cookie' : null;
-      setLegalPage(lp as 'privacy' | 'cookie' | null);
-      const certs = h === '#certificazioni';
-      setShowCerts(certs);
-      // Ritorno da FormSubmit dopo l'invio di un modulo
-      const formTarget = h === '#candidatura-inviata' ? 'careers-cta' : h === '#richiesta-inviata' ? 'progetto' : null;
-      if (h === '#candidatura-inviata') setApplied(true);
-      if (h === '#richiesta-inviata') setSent(true);
-      if (formTarget) {
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          document.getElementById(formTarget)?.scrollIntoView({ block: 'start' });
-        }));
-      } else if (h.startsWith(prefix) || lp || certs) {
-        window.scrollTo(0, 0);
-      } else if (h.length > 1) {
-        // Da una sotto-pagina (servizio, certificazioni, privacy) la home viene
-        // ri-renderizzata: aspettiamo il nuovo DOM e poi scendiamo alla sezione.
-        const id = decodeURIComponent(h.slice(1));
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          document.getElementById(id)?.scrollIntoView({ block: 'start' });
-        }));
-      }
-    };
-
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    const h = window.location.hash;
+    // Vecchi indirizzi con # (link già condivisi): portano alla pagina nuova
+    const legacy =
+      h.startsWith('#servizio-') ? `servizi/${h.slice('#servizio-'.length)}/`
+      : h === '#certificazioni' ? 'certificazioni/'
+      : h === '#privacy' ? 'privacy/'
+      : h === '#cookie' ? 'cookie/'
+      : null;
+    if (legacy !== null && route.kind === 'home') { window.location.replace(pageUrl(legacy)); return; }
+    // Ritorno da FormSubmit dopo l'invio di un modulo
+    if (h === '#candidatura-inviata') setApplied(true);
+    if (h === '#richiesta-inviata') setSent(true);
+    const target = h === '#candidatura-inviata' ? 'careers-cta' : h === '#richiesta-inviata' ? 'progetto' : h.length > 1 ? decodeURIComponent(h.slice(1)) : null;
+    if (target) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.getElementById(target)?.scrollIntoView({ block: 'start' });
+      }));
+    }
   }, []);
 
   const clearFormHash = () => {
@@ -1113,7 +1220,7 @@ function App() {
               </a>
             ))}
           </nav>
-          <a className="header-cta" href="#progetto">
+          <a className="header-cta" href={pageUrl('#progetto')}>
             Parliamo del progetto <ArrowRight size={16} />
           </a>
           <button
@@ -1144,6 +1251,8 @@ function App() {
           <LegalPage page={legalPage} />
         ) : showCerts ? (
           <CertificationsPage />
+        ) : activeProject ? (
+          <ProjectPage project={activeProject} />
         ) : activeServiceSlug ? (
           <ServiceDetail service={servicePanels.find((service) => service.slug === activeServiceSlug) ?? servicePanels[0]} />
         ) : (
@@ -1151,7 +1260,7 @@ function App() {
             <h1 className="visually-hidden">Studio Ingegneria Maggi: ingegneria, architettura e territorio a Fiuggi, Nola e Rieti</h1>
             <section id="servizi" className="services-hero" aria-label="Servizi dello Studio Ingegneria Maggi">
               {servicePanels.map(({ slug, number, title, detail, image, Icon }) => (
-                <a className="service-panel" href={`#servizio-${slug}`} key={number}>
+                <a className="service-panel" href={pageUrl(`servizi/${slug}/`)} key={number}>
                   <img src={image} alt="" />
                   <div className="service-panel__shade" />
                   <div className="service-panel__content">
@@ -1370,6 +1479,7 @@ function App() {
                       <h3>{openProject.title}</h3>
                       <span className="work-card__date">{openProject.meta}</span>
                       <p>{openProject.description}</p>
+                      <a className="text-link work-lightbox__page" href={pageUrl(`progetti/${projectSlug(openProject)}/`)}>Pagina del progetto <ArrowRight size={16} /></a>
                     </div>
                   </div>
                 </div>
@@ -1531,9 +1641,9 @@ function App() {
         <div className="site-footer__legal">
           <p>Studio Ingegneria Maggi S.r.l. — Via Casavetere 25 bis/a, 03014 Fiuggi (FR) · P.IVA IT02334940604 · PEC studioingegneriamaggi@pec.it</p>
           <nav className="site-footer__links" aria-label="Note legali">
-            <a href="#privacy">Privacy Policy</a>
+            <a href={pageUrl('privacy/')}>Privacy Policy</a>
             <span aria-hidden="true">·</span>
-            <a href="#cookie">Cookie Policy</a>
+            <a href={pageUrl('cookie/')}>Cookie Policy</a>
           </nav>
         </div>
       </footer>

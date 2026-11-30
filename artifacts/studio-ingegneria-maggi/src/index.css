@@ -3781,3 +3781,63 @@ section[id], [id="top"] { scroll-margin-top: 84px; }
   .cookie-banner__text { font-size: 12px; line-height: 1.45; }
   .cookie-banner__ok { align-self: center; padding: 10px 14px; font-size: 13px; }
 }
+
+/* ==========================================================================
+   Pagina del singolo progetto (/progetti/<nome>/)
+   ========================================================================== */
+.project-page {
+  width: min(100% - 48px, 1400px);
+  margin: 0 auto;
+  padding: 38px 0 120px;
+}
+.project-page__head { padding: clamp(36px, 5vw, 64px) 0 28px; max-width: 980px; }
+.project-page__head h1 {
+  margin: 18px 0 12px;
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+.project-page__meta { margin: 0; color: var(--blue-deep); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.project-page__main {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  background: #0d2436;
+  overflow: hidden;
+}
+.project-page__main img { width: 100%; height: 100%; object-fit: contain; }
+.project-page__thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.project-page__thumbs button {
+  flex: 0 0 auto;
+  width: 110px;
+  height: 74px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.project-page__thumbs button:hover,
+.project-page__thumbs button.is-active { opacity: 1; border-color: var(--blue-deep); }
+.project-page__thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project-page__body { max-width: 860px; padding-top: 40px; }
+.project-page__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; margin-top: 30px; }
+.work-lightbox__page { margin-top: 22px; }
+
+@media (max-width: 720px) {
+  .project-page { width: min(100% - 40px, 1400px); padding-bottom: 90px; }
+  .project-page__main { aspect-ratio: 4 / 3; margin: 0 -20px; }
+  .project-page__thumbs button { width: 84px; height: 58px; }
+  .project-page__meta { font-size: 12px; }
+}
+.project-page .service-detail__lead { margin: 0; max-width: 760px; color: var(--ink-soft); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.75; }
