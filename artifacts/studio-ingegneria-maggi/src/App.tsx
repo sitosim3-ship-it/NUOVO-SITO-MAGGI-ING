@@ -1107,8 +1107,8 @@ function ProjectPage({ project }: { project: Project }) {
 // Pagine social dello Studio: inserire l'indirizzo completo (https://...).
 // Se un indirizzo è vuoto, la relativa icona non compare.
 const SOCIAL_LINKS = [
-  { label: 'Facebook', href: '__FACEBOOK__', Icon: Facebook },
-  { label: 'LinkedIn', href: '__LINKEDIN__', Icon: Linkedin },
+  { label: 'Facebook', href: 'https://www.facebook.com/studioingegneriamaggi/', Icon: Facebook },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/studio-maggi-a87030140/', Icon: Linkedin },
 ].filter((x) => x.href.startsWith('https://'));
 
 function SocialLinks({ className = '' }: { className?: string }) {
