@@ -1,26 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import {
-  ArrowRight,
-  ArrowLeft,
-  Award,
-  Boxes,
-  Building2,
-  Check,
-  Construction,
-  HardHat,
-  HeartHandshake,
-  Leaf,
-  Map,
-  Menu,
-  Ruler,
-  Scale,
-  ScanSearch,
-  ShieldCheck,
-  ClipboardCheck,
-  X,
-  ChevronLeft,
-  ChevronRight,
-} from 'lucide-react';
+import { ArrowRight, ArrowLeft, Award, Boxes, Building2, Check, Construction, HardHat, HeartHandshake, Leaf, Map, Menu, Ruler, Scale, ScanSearch, ShieldCheck, ClipboardCheck, X, ChevronLeft, ChevronRight, Facebook, Linkedin } from 'lucide-react';
 
 import architectureMark from '@assets/SIM_emblema.webp';
 import brandEmblem from '@assets/SIM_emblema.webp';
@@ -1125,6 +1104,27 @@ function ProjectPage({ project }: { project: Project }) {
   );
 }
 
+// Pagine social dello Studio: inserire l'indirizzo completo (https://...).
+// Se un indirizzo è vuoto, la relativa icona non compare.
+const SOCIAL_LINKS = [
+  { label: 'Facebook', href: '__FACEBOOK__', Icon: Facebook },
+  { label: 'LinkedIn', href: '__LINKEDIN__', Icon: Linkedin },
+].filter((x) => x.href.startsWith('https://'));
+
+function SocialLinks({ className = '' }: { className?: string }) {
+  if (SOCIAL_LINKS.length === 0) return null;
+  return (
+    <div className={`social-links ${className}`}>
+      {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+        <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (si apre in una nuova scheda)`} title={label}>
+          <Icon size={18} strokeWidth={1.8} />
+          <span>{label}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function App({ path }: { path: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
@@ -1594,6 +1594,12 @@ function App({ path }: { path: string }) {
                 <p><strong>Fiuggi</strong> <a href="tel:+390775504019">0775 504019</a> · <strong>Nola</strong> <a href="tel:+3908117557574">081 17557574</a> · <strong>Rieti</strong> <a href="tel:+390746246759">0746 246759</a></p>
                 <a className="text-link" href="#sedi">Indirizzi e mappa <ArrowRight size={16} /></a>
               </div>
+              {SOCIAL_LINKS.length > 0 && (
+                <div className="contacts__social">
+                  <span className="contacts__sedi-label">Seguici</span>
+                  <SocialLinks />
+                </div>
+              )}
             </section>
           </>
         )}
@@ -1636,6 +1642,7 @@ function App({ path }: { path: string }) {
         <div className="site-footer__top">
           <Logo light />
           <p className="site-footer__sedi">Fiuggi · Nola · Rieti</p>
+          <SocialLinks className="social-links--footer" />
           <a className="site-footer__totop" href="#top">Torna su <ArrowRight size={15} /></a>
         </div>
         <div className="site-footer__legal">

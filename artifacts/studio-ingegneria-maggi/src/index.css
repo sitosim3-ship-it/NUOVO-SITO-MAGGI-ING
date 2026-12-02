@@ -3841,3 +3841,17 @@ section[id], [id="top"] { scroll-margin-top: 84px; }
   .project-page__meta { font-size: 12px; }
 }
 .project-page .service-detail__lead { margin: 0; max-width: 760px; color: var(--ink-soft); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.75; }
+
+/* Collegamenti social (Facebook, LinkedIn) */
+.social-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.social-links a {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: var(--ink); font-size: 13px; font-weight: 600; text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.social-links a:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.social-links--footer a { border-color: rgba(207, 228, 236, .35); color: #cfe4ec; }
+.social-links--footer a:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
+.contacts__social { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
