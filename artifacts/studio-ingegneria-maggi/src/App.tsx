@@ -405,6 +405,7 @@ const certifications = [
     valid: '03.12.2027',
     Icon: Scale,
     pdf: 'certificati/uni-pdr-125.pdf',
+    docs: [{ label: 'Politica per la parità di genere', file: 'documenti/parita-di-genere/politica-parita-di-genere-mod-01-d.pdf' }],
   },
   {
     code: 'UNI/PdR 74:2019',
@@ -880,14 +881,8 @@ function CertificationsPage() {
         </div>
       </div>
       <div className="certifications__grid">
-        {certifications.map(({ code, title, description, body, number, valid, pdf, Icon }) => (
-          <a
-            className="cert-card"
-            key={code}
-            href={asset(pdf)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+        {certifications.map(({ code, title, description, body, number, valid, pdf, Icon, docs }) => (
+          <div className="cert-card" key={code}>
             <div className="cert-card__top">
               <Icon className="cert-card__icon" size={30} strokeWidth={1.4} />
               <span className="cert-card__code">{code}</span>
@@ -899,11 +894,20 @@ function CertificationsPage() {
               <span><small>Ente</small>{body}</span>
               <span><small>Valida fino al</small>{valid}</span>
             </div>
-            <span className="cert-card__open">Apri il certificato <ArrowRight size={14} /></span>
-          </a>
+            <a className="cert-card__open" href={asset(pdf)} target="_blank" rel="noopener noreferrer">Apri il certificato <ArrowRight size={14} /></a>
+            {docs && docs.length > 0 && (
+              <ul className="cert-card__docs">
+                {docs.map((d) => (
+                  <li key={d.file}>
+                    <a href={asset(d.file)} target="_blank" rel="noopener noreferrer">{d.label} <ArrowRight size={14} /></a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         ))}
       </div>
-      <p className="certifications__note">Certificazioni rilasciate da organismi accreditati (ACCREDIA · IAF · SNAS) e soggette a sorveglianza periodica.</p>
+      <p className="certifications__note">Certificazioni rilasciate da organismi di certificazione accreditati e soggette a sorveglianza periodica.</p>
     </article>
   );
 }

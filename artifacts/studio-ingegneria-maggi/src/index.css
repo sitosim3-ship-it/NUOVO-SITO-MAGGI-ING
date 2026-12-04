@@ -3855,3 +3855,15 @@ section[id], [id="top"] { scroll-margin-top: 84px; }
 .social-links--footer a { border-color: rgba(207, 228, 236, .35); color: #cfe4ec; }
 .social-links--footer a:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
 .contacts__social { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
+
+/* Schede certificazioni: tutta la scheda apre il certificato, i documenti collegati hanno un link proprio */
+.cert-card { position: relative; }
+.cert-card__open { text-decoration: none; }
+.cert-card__open::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.cert-card__docs { position: relative; z-index: 1; margin: 12px 0 0; padding: 12px 0 0; list-style: none; border-top: 1px dashed var(--line); }
+.cert-card__docs a {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 32px;
+  color: var(--blue-deep); font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600; text-decoration: none;
+}
+.cert-card__docs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
