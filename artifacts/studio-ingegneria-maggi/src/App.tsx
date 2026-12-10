@@ -380,8 +380,8 @@ const certifications = [
     description:
       'Sistema di gestione della salute e sicurezza sul lavoro, per tutelare le persone in ufficio e in cantiere.',
     body: 'CERT International',
-    number: 'OH&SMS-1253/B',
-    valid: '06.12.2026',
+    number: 'OH&SMS-1253/C',
+    valid: '06.12.2029',
     Icon: ShieldCheck,
     pdf: 'certificati/iso-45001.pdf',
   },
