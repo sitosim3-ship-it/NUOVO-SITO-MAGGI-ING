@@ -27,7 +27,7 @@ export const slugify = (t: string) =>
 const navItems = [
   { label: 'Servizi', href: pageUrl('servizi/') },
   { label: 'Studio', href: pageUrl('studio/') },
-  { label: 'Progetti', href: pageUrl('progetti/') },
+  { label: 'Portfolio', href: pageUrl('progetti/') },
   { label: 'Certificazioni', href: pageUrl('certificazioni/') },
   { label: 'Lavora con noi', href: pageUrl('lavora-con-noi/') },
   { label: 'Contatti', href: pageUrl('contatti/') },
@@ -1113,13 +1113,13 @@ export function pageMeta(route: Route): { title: string; description: string; im
     }
     case 'project': {
       const pr = portfolio.find((x) => projectSlug(x) === route.slug)!;
-      return { title: `${pr.title} | Progetti | ${BRAND}`, description: cut(`${pr.description} ${pr.meta}.`), image: pr.image };
+      return { title: `${pr.title} | Portfolio | ${BRAND}`, description: cut(`${pr.description} ${pr.meta}.`), image: pr.image };
     }
     case 'page':
       return {
         servizi: { title: `Servizi di ingegneria e architettura | ${BRAND}`, description: 'Infrastrutture, architettura, strutture, indagini e geologia, verifiche di progetto, direzione lavori e sicurezza in cantiere: i servizi dello Studio Ingegneria Maggi.' },
         studio: { title: `Lo studio | ${BRAND}`, description: 'Studio Ingegneria Maggi: società di ingegneria dal 2004, con sedi a Fiuggi, Nola e Rieti. Metodo di lavoro, numeri e committenti.' },
-        progetti: { title: `Progetti | ${BRAND}`, description: 'Una selezione di opere dello Studio Ingegneria Maggi: infrastrutture, architettura, strutture e territorio.' },
+        progetti: { title: `Portfolio progetti | ${BRAND}`, description: 'Una selezione di opere dello Studio Ingegneria Maggi: infrastrutture, architettura, strutture e territorio.' },
         'lavora-con-noi': { title: `Lavora con noi | ${BRAND}`, description: 'Candidati per lavorare con lo Studio Ingegneria Maggi: ingegneri, architetti, geologi e tecnici. Invia il tuo curriculum.' },
         contatti: { title: `Contatti | ${BRAND}`, description: 'Contatta lo Studio Ingegneria Maggi: sedi di Fiuggi, Nola e Rieti, telefoni, email e modulo per richiedere un preventivo.' },
       }[route.page];
@@ -1148,7 +1148,7 @@ function ProjectPage({ project }: { project: Project }) {
         <span className="service-detail__index">{project.category}</span>
       </div>
       <header className="project-page__head">
-        <div className="section-tag"><span>{String(idx + 1).padStart(2, '0')}</span><span className="section-rule" /> Progetti</div>
+        <div className="section-tag"><span>{String(idx + 1).padStart(2, '0')}</span><span className="section-rule" /> Portfolio</div>
         <h1>{project.title}</h1>
         <p className="project-page__meta">{project.meta}</p>
       </header>
@@ -1208,7 +1208,7 @@ function SocialLinks({ className = '' }: { className?: string }) {
 const pageHeads: Record<SitePage, { eyebrow: string; title: string; lead: string }> = {
   servizi: { eyebrow: 'Servizi', title: 'Servizi', lead: 'Dalle indagini sul territorio alla direzione dei lavori: sei ambiti di competenza per opere pubbliche e private, seguiti da un unico gruppo di lavoro.' },
   studio: { eyebrow: 'Chi siamo', title: 'Lo studio', lead: 'Società di ingegneria dal 2004, con sede a Fiuggi e uffici a Nola e Rieti: un metodo concreto per trasformare la complessità in luoghi che durano.' },
-  progetti: { eyebrow: 'Portfolio', title: 'Progetti', lead: 'Una selezione di opere progettate, verificate e seguite in cantiere dallo Studio: infrastrutture, architettura, strutture e territorio.' },
+  progetti: { eyebrow: 'I nostri progetti', title: 'Portfolio', lead: 'Una selezione di opere progettate, verificate e seguite in cantiere dallo Studio: infrastrutture, architettura, strutture e territorio.' },
   'lavora-con-noi': { eyebrow: 'Carriere', title: 'Lavora con noi', lead: 'Cerchiamo ingegneri, architetti, geologi e tecnici che vogliono crescere in una squadra multidisciplinare.' },
   contatti: { eyebrow: 'Contatti', title: 'Contatti', lead: 'Raccontaci il tuo progetto o scrivici: ti rispondiamo dalle sedi di Fiuggi, Nola e Rieti.' },
 };
@@ -1566,7 +1566,7 @@ function App({ path }: { path: string }) {
                 </div>
                 <div className="projects__heading-copy">
                   <p>Una selezione di opere, studi e visioni che raccontano il lavoro dello studio attraverso infrastrutture, architettura, strutture e territorio. Scorri le opere o filtra per ambito; apri un progetto per la scheda completa.</p>
-                  {on('home') && <a className="text-link" href={pageUrl('progetti/')}>Tutti i progetti <ArrowRight size={16} /></a>}
+                  {on('home') && <a className="text-link" href={pageUrl('progetti/')}>Vedi tutto il portfolio <ArrowRight size={16} /></a>}
                 </div>
               </div>
 
